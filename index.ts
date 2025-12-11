@@ -19,7 +19,7 @@ type petQueryParams = {   // so that we dont have to write every query params
 
 
 
-app.get("/species",(req:Request<{},unknown,{},petQueryParams>,res:Response) => {
+app.get("/",(req:Request<{},unknown,{},petQueryParams>,res:Response) => {
   const {species, adopted} = req.query
   let filteredPets : Pet[] = pets
   if(species){
@@ -44,9 +44,7 @@ app.get("/:id",(req: Request<{id:string}>, res: Response)=> {
   res.json(pet)
 })
 
-app.get("/", (req: Request, res: Response<Pet[]>) => {
-  res.json(pets);
-});
+
 
 app.use((req: Request, res: Response):void => {  //write this after all endpoints otherwise they will use this middleware .
     res.status(404).json({error:"endpoint not found"});  //dont use send here because it will send/ return the response and the chaining of .json will be crashed.
